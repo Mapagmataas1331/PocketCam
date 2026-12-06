@@ -1,66 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><title>PocketCam OG card</title>
 <!-- Open Graph card template for pocketcam.ma.cyou. Render at 1200x630, see tools/og/README.md. -->
 <style>
-  :root {
-    --bg: #0b0a14; --bg-2: #120f24;
-    --glow-1: rgba(124, 92, 255, 0.34); --glow-2: rgba(56, 189, 248, 0.14);
-    --card: rgba(255, 255, 255, 0.055); --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.2);
-    --text: #f1f0f7; --muted: #a6a3bd; --accent: #7c5cff; --accent-2: #9d86ff; --star: rgba(255, 255, 255, 0.75);
-    --mono: "Cascadia Code", "SF Mono", Consolas, "DejaVu Sans Mono", monospace;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body {
-    font-family: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
-    color: var(--text); position: relative;
-    background:
-      radial-gradient(760px 460px at 82% -10%, var(--glow-1), transparent 70%),
-      radial-gradient(620px 420px at -10% 30%, var(--glow-2), transparent 70%),
-      radial-gradient(1.4px 1.4px at 12% 18%, var(--star), transparent 60%),
-      radial-gradient(1px 1px at 28% 8%, var(--star), transparent 60%),
-      radial-gradient(1.6px 1.6px at 44% 88%, var(--star), transparent 60%),
-      radial-gradient(1px 1px at 63% 6%, var(--star), transparent 60%),
-      radial-gradient(1.2px 1.2px at 96% 52%, var(--star), transparent 60%),
-      radial-gradient(1.6px 1.6px at 90% 92%, var(--star), transparent 60%),
-      radial-gradient(1px 1px at 5% 70%, var(--star), transparent 60%),
-      radial-gradient(1.2px 1.2px at 36% 64%, var(--star), transparent 60%),
-      radial-gradient(1px 1px at 22% 94%, var(--star), transparent 60%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
-  }
-  .left { position: absolute; left: 64px; top: 58px; width: 520px; }
-  .brand { display: flex; align-items: center; gap: 16px; font-weight: 650; font-size: 34px; letter-spacing: 0.01em; }
-  .brand img { width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.8); }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px; margin: 38px 0 22px;
-    font-size: 20px; color: var(--muted); border: 1px solid var(--line); background: var(--card);
-    padding: 6px 16px; border-radius: 999px;
-  }
-  .eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
-  h1 { margin: 0; font-size: 64px; line-height: 1.04; letter-spacing: -0.025em; font-weight: 750; }
-  .grad { background: linear-gradient(92deg, var(--accent) 0%, #38bdf8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .flow { font-family: var(--mono); font-size: 18px; color: var(--muted); margin-top: 34px; display: flex; align-items: center; gap: 10px; }
-  .flow span { border: 1px solid var(--line); background: var(--card); padding: 5px 12px; border-radius: 9px; color: var(--text); }
-  .url { position: absolute; left: 64px; bottom: 48px; font-family: var(--mono); font-size: 20px; color: var(--accent-2); letter-spacing: 0.02em; }
-  .stage { position: absolute; left: 620px; top: 104px; width: 560px; }
-  .stage::after { content: ""; position: absolute; inset: 10% 15% 0 5%; z-index: -1; background: radial-gradient(closest-side, var(--glow-1), transparent); filter: blur(24px); }
-  .pc { display: block; width: 500px; height: auto; border-radius: 12px; border: 1px solid var(--line-strong); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8); background: #111; }
-  .phone { position: absolute; right: 0; top: 150px; width: 152px; height: auto; border-radius: 20px; border: 1px solid var(--line-strong); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8), 0 0 0 7px var(--bg-2); background: #111; }
-</style>
-</head>
-<body>
-  <div class="left">
-    <div class="brand"><img src="../../images/apple-touch-icon.png" alt=""><span>PocketCam</span></div>
-    <div class="eyebrow">Free for Windows 11 · no phone app</div>
-    <h1>Your phone is a <span class="grad">Windows webcam.</span></h1>
-    <div class="flow"><span>Phone browser</span>→<span>your PC</span>→<span>any webcam app</span></div>
-  </div>
-  <div class="url">pocketcam.ma.cyou</div>
-  <div class="stage">
-    <img class="pc" src="../../images/desktop-running.webp" alt="">
-    <img class="phone" src="../../images/phone-running.webp" alt="">
-  </div>
-</body>
-</html>
+@font-face{font-family:"Inter Variable";font-weight:100 900;src:url("../../assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url("../../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;color:oklch(.96 .008 262);font-family:"Inter Variable",system-ui,sans-serif;
+ background:radial-gradient(54rem 30rem at 12% 30%,oklch(.32 .07 215/.4),transparent 70%),radial-gradient(60rem 34rem at 78% -10%,oklch(.36 .1 275/.6),transparent 70%),linear-gradient(180deg,oklch(.15 .02 265),oklch(.17 .03 268))}
+.stars{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 8% 18%,#fff,transparent 60%),radial-gradient(1px 1px at 24% 9%,#fff,transparent 60%),radial-gradient(2px 2px at 33% 40%,#fff,transparent 60%),radial-gradient(1px 1px at 52% 14%,#fff,transparent 60%),radial-gradient(1px 1px at 59% 74%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 90% 12%,#fff,transparent 60%),radial-gradient(1px 1px at 95% 58%,#fff,transparent 60%),radial-gradient(1px 1px at 12% 86%,#fff,transparent 60%);opacity:.7}
+.horizon{position:absolute;left:50%;top:560px;width:2200px;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,oklch(.12 .015 264) 96%,transparent);box-shadow:0 -2px 4px oklch(.8 .1 250/.55),0 -14px 46px oklch(.6 .16 262/.45),inset 0 3px 18px oklch(.7 .14 262/.35)}
+.left{position:absolute;left:72px;top:0;bottom:0;width:540px;display:flex;flex-direction:column;justify-content:center}
+.logo{width:68px;height:68px;border-radius:17px;margin-bottom:26px;box-shadow:0 10px 30px -10px oklch(.72 .14 262/.7)}
+.word{font-size:98px;line-height:1;font-weight:600;letter-spacing:-.045em;text-shadow:0 0 48px oklch(.72 .14 262/.28)}
+.word b{font-weight:600;background:linear-gradient(100deg,oklch(.72 .14 262/.7),oklch(.78 .12 225));-webkit-background-clip:text;color:transparent;text-shadow:none}
+.sub{margin-top:20px;font-size:29px;white-space:nowrap;font-weight:500;letter-spacing:-.015em;color:oklch(.88 .01 262)}
+.tags{margin-top:30px;display:flex;gap:10px;font-family:"JetBrains Mono",monospace;font-size:19px;color:oklch(.74 .02 262)}
+.tags span{padding:6px 14px;border-radius:99px;background:oklch(.205 .02 262/.7);box-shadow:inset 0 0 0 1px oklch(.96 .01 262/.1)}
+.shot{position:absolute;left:640px;top:150px;width:520px;padding:10px;border-radius:24px;background:oklch(.205 .02 262/.6);box-shadow:inset 0 1px 0 oklch(1 0 0/.07),0 30px 80px -20px #000,0 0 90px oklch(.72 .14 262/.25);border:1px solid oklch(.96 .01 262/.1);transform:rotate(1.5deg);display:grid;grid-template-columns:74fr 22fr;gap:2.2%;align-items:end}
+.shot img{display:block;width:100%;border-radius:9px}
+.shot .ph img{border-radius:14px}
+.ma{position:absolute;right:56px;bottom:34px;font-size:26px;font-weight:600;letter-spacing:-.03em;color:oklch(.74 .02 262)}
+</style></head><body>
+<div class="stars"></div><div class="horizon"></div>
+<div class="left">
+ <img class="logo" src="../../images/apple-touch-icon.png" alt="">
+ <div class="word">Pocket<b>Cam</b></div>
+ <div class="sub">Your phone is a Windows webcam</div>
+ <div class="tags"><span>no phone app</span><span>no accounts</span><span>no cloud</span></div>
+</div>
+<div class="shot"><img src="../../images/desktop-running.webp" alt=""><div class="ph"><img src="../../images/phone-running.webp" alt=""></div></div>
+<div class="ma">pocketcam.ma.cyou</div>
+</body></html>

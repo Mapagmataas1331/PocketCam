@@ -1,7 +1,7 @@
 # Open Graph image
 
-`og.html` is the 1200×630 social card for pocketcam.ma.cyou, styled like the site (same colors,
-gradient headline, icon and real screenshots from `images/`). The rendered file is `images/og.png`,
+`og.html` is the 1200×630 social card for pocketcam.ma.cyou, styled like the site (ma.cyou look: night sky,
+gradient wordmark, app icon and real screenshots from `images/`). The rendered file is `images/og.png`,
 referenced by `og:image` and `twitter:image` in `index.html`.
 
 Re-render after changing the template or the screenshots (Chrome or Edge, from the repo root):
@@ -12,4 +12,4 @@ chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-s
 ```
 
 On Windows, `msedge` works the same way with `--screenshot=%CD%\images\og.png "file:///%CD%/tools/og/og.html"`.
-The site uses Segoe UI, so rendering on Windows gives the closest match; elsewhere Inter is the fallback.
+The card uses the same self-hosted Inter and JetBrains Mono as the site (`assets/fonts/`), so it renders the same on any OS.
