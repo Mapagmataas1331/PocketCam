@@ -132,9 +132,7 @@ pub fn fill_black(dst: &mut [u8], w: usize, h: usize) {
 
 fn waiting_mark() -> &'static [u8] {
     static MARK: OnceLock<Vec<u8>> = OnceLock::new();
-    MARK.get_or_init(|| {
-        crate::icon::raster_color(MARK_PX, "#f4f4f5").unwrap_or_default()
-    })
+    MARK.get_or_init(|| crate::icon::raster_color(MARK_PX, "#f4f4f5").unwrap_or_default())
 }
 
 /// Waiting still: brand mark, POCKETCAM, WAITING. Not a frozen last frame.
@@ -154,25 +152,10 @@ pub fn waiting_still(dst: &mut [u8], width: u32, height: u32) {
     let y0 = (h as i32 - stack) / 2;
     let mark = waiting_mark();
     if mark.len() == (MARK_PX * MARK_PX * 4) as usize {
-        blit_mark(
-            dst,
-            w,
-            h,
-            mark,
-            (w as i32 - icon) / 2,
-            y0,
-            icon,
-        );
+        blit_mark(dst, w, h, mark, (w as i32 - icon) / 2, y0, icon);
     }
     blit_text(dst, w, h, "POCKETCAM", scale, y0 + icon + gap);
-    blit_text(
-        dst,
-        w,
-        h,
-        "WAITING",
-        scale,
-        y0 + icon + gap + line_h + gap,
-    );
+    blit_text(dst, w, h, "WAITING", scale, y0 + icon + gap + line_h + gap);
 }
 
 fn blit_mark(dst: &mut [u8], w: usize, h: usize, rgba: &[u8], x0: i32, y0: i32, size: i32) {
@@ -243,25 +226,61 @@ fn blit_glyph(dst: &mut [u8], w: usize, h: usize, ch: u8, scale: i32, x0: i32, y
 
 fn glyph(ch: u8) -> [u8; 7] {
     match ch {
-        b'A' => [0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
-        b'C' => [0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110],
-        b'E' => [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111],
-        b'G' => [0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01110],
-        b'I' => [0b01110, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110],
-        b'K' => [0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001],
-        b'M' => [0b10001, 0b11011, 0b10101, 0b10101, 0b10001, 0b10001, 0b10001],
-        b'N' => [0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001, 0b10001],
-        b'O' => [0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
-        b'P' => [0b11110, 0b10001, 0b10001, 0b11110, 0b10000, 0b10000, 0b10000],
-        b'Q' => [0b01110, 0b10001, 0b10001, 0b10001, 0b10101, 0b10010, 0b01101],
-        b'R' => [0b11110, 0b10001, 0b10001, 0b11110, 0b10100, 0b10010, 0b10001],
-        b'S' => [0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110],
-        b'T' => [0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100],
-        b'U' => [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
-        b'W' => [0b10001, 0b10001, 0b10001, 0b10101, 0b10101, 0b10101, 0b01010],
-        b'Y' => [0b10001, 0b10001, 0b01010, 0b00100, 0b00100, 0b00100, 0b00100],
+        b'A' => [
+            0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001,
+        ],
+        b'C' => [
+            0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110,
+        ],
+        b'E' => [
+            0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111,
+        ],
+        b'G' => [
+            0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01110,
+        ],
+        b'I' => [
+            0b01110, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110,
+        ],
+        b'K' => [
+            0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001,
+        ],
+        b'M' => [
+            0b10001, 0b11011, 0b10101, 0b10101, 0b10001, 0b10001, 0b10001,
+        ],
+        b'N' => [
+            0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001, 0b10001,
+        ],
+        b'O' => [
+            0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110,
+        ],
+        b'P' => [
+            0b11110, 0b10001, 0b10001, 0b11110, 0b10000, 0b10000, 0b10000,
+        ],
+        b'Q' => [
+            0b01110, 0b10001, 0b10001, 0b10001, 0b10101, 0b10010, 0b01101,
+        ],
+        b'R' => [
+            0b11110, 0b10001, 0b10001, 0b11110, 0b10100, 0b10010, 0b10001,
+        ],
+        b'S' => [
+            0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110,
+        ],
+        b'T' => [
+            0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100,
+        ],
+        b'U' => [
+            0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110,
+        ],
+        b'W' => [
+            0b10001, 0b10001, 0b10001, 0b10101, 0b10101, 0b10101, 0b01010,
+        ],
+        b'Y' => [
+            0b10001, 0b10001, 0b01010, 0b00100, 0b00100, 0b00100, 0b00100,
+        ],
         b' ' => [0; 7],
-        _ => [0b11111, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11111],
+        _ => [
+            0b11111, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11111,
+        ],
     }
 }
 
@@ -300,7 +319,10 @@ mod tests {
         waiting_still(&mut dst, 1280, 720);
         let y = &dst[..1280 * 720];
         let bright = y.iter().filter(|&&p| p > 180).count();
-        assert!(bright > 800, "icon + POCKETCAM + WAITING should light pixels, got {bright}");
+        assert!(
+            bright > 800,
+            "icon + POCKETCAM + WAITING should light pixels, got {bright}"
+        );
         assert!(y.iter().all(|&p| p >= 16), "limited-range luma");
     }
 }

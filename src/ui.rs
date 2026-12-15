@@ -3,8 +3,9 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use eframe::egui::{
-    self, text::LayoutJob, Align2, Color32, ColorImage, FontId, Frame, Margin, Pos2, Rect, RichText,
-    Sense, Stroke, TextFormat, TextureFilter, TextureHandle, TextureOptions, Vec2, ViewportCommand,
+    self, text::LayoutJob, Align2, Color32, ColorImage, FontId, Frame, Margin, Pos2, Rect,
+    RichText, Sense, Stroke, TextFormat, TextureFilter, TextureHandle, TextureOptions, Vec2,
+    ViewportCommand,
 };
 use tokio::sync::mpsc::UnboundedSender;
 
@@ -20,15 +21,16 @@ use crate::shared::{HostCmd, ListenState, Shared};
 use crate::sys::{preview_host_stress, SysLoad, SysSampler};
 
 const BG: Color32 = Color32::from_rgb(10, 10, 12);
-const PANEL: Color32 = Color32::from_rgb(22, 22, 26);
-const CARD: Color32 = Color32::from_rgb(32, 32, 38);
-const MUTED: Color32 = Color32::from_rgb(156, 163, 175);
-const ACCENT: Color32 = Color32::from_rgb(96, 165, 250);
-const LIVE: Color32 = Color32::from_rgb(74, 222, 128);
+const PANEL: Color32 = Color32::from_rgb(18, 18, 22);
+const CARD: Color32 = Color32::from_rgb(28, 28, 34);
+const LINE: Color32 = Color32::from_rgb(48, 46, 58);
+const MUTED: Color32 = Color32::from_rgb(140, 142, 150);
+const ACCENT: Color32 = Color32::from_rgb(167, 139, 250);
+const LIVE: Color32 = Color32::from_rgb(52, 211, 153);
 const WARN: Color32 = Color32::from_rgb(251, 191, 36);
-const DANGER: Color32 = Color32::from_rgb(248, 113, 113);
+const DANGER: Color32 = Color32::from_rgb(244, 63, 94);
 const TOAST_BG: Color32 = Color32::from_rgb(22, 22, 28);
-const TEXT: Color32 = Color32::from_rgb(244, 244, 245);
+const TEXT: Color32 = Color32::from_rgb(242, 242, 245);
 
 #[derive(Clone, Copy)]
 enum ToastTone {
@@ -46,14 +48,10 @@ struct Toast {
 
 fn toast_tone(msg: &str) -> ToastTone {
     let m = msg.to_ascii_lowercase();
-    if m.contains("fail")
-        || m.contains("error")
-        || m.contains("could not")
-        || m.contains("ran out")
+    if m.contains("fail") || m.contains("error") || m.contains("could not") || m.contains("ran out")
     {
         ToastTone::Danger
-    } else if m.contains("preview off") || m.contains("locked") || m.contains("re-select")
-    {
+    } else if m.contains("preview off") || m.contains("locked") || m.contains("re-select") {
         ToastTone::Warn
     } else {
         ToastTone::Info
@@ -108,13 +106,20 @@ impl PocketCamApp {
         cmds: UnboundedSender<HostCmd>,
         host: Arc<Host>,
     ) -> Self {
+        install_fonts(&cc.egui_ctx);
         let mut visuals = egui::Visuals::dark();
         visuals.panel_fill = PANEL;
         visuals.window_fill = PANEL;
-        visuals.override_text_color = Some(Color32::from_rgb(228, 228, 231));
-        visuals.widgets.inactive.bg_fill = Color32::from_rgb(39, 39, 46);
-        visuals.widgets.hovered.bg_fill = Color32::from_rgb(50, 50, 58);
-        visuals.selection.bg_fill = Color32::from_rgb(37, 99, 235);
+        visuals.window_corner_radius = egui::CornerRadius::same(12);
+        visuals.window_stroke = Stroke::new(1.0_f32, LINE);
+        visuals.override_text_color = Some(TEXT);
+        visuals.hyperlink_color = ACCENT;
+        visuals.widgets.inactive.bg_fill = Color32::from_rgb(39, 38, 48);
+        visuals.widgets.hovered.bg_fill = Color32::from_rgb(54, 50, 68);
+        visuals.widgets.inactive.corner_radius = egui::CornerRadius::same(6);
+        visuals.widgets.hovered.corner_radius = egui::CornerRadius::same(6);
+        visuals.widgets.active.corner_radius = egui::CornerRadius::same(6);
+        visuals.selection.bg_fill = Color32::from_rgb(76, 58, 160);
         cc.egui_ctx.set_visuals(visuals);
 
         Self {
@@ -134,7 +139,7 @@ impl PocketCamApp {
             icon_light: None,
             win_small: None,
             win_big: None,
-            show_settings: false,
+            show_settings: std::env::var_os("POCKETCAM_OPEN_SETTINGS").is_some(),
             recordings_edit: String::new(),
             preview_slow_since: None,
             preview_host_since: None,
@@ -313,13 +318,20 @@ impl PocketCamApp {
         }
         let mut open = true;
         let mut notice: Option<String> = None;
-        egui::Window::new("Settings")
+        egui::Window::new("PocketCam Settings")
             .open(&mut open)
-            .resizable(false)
+            .resizable(true)
             .collapsible(false)
-            .default_width(440.0)
+            .default_width(460.0)
+            .default_height(560.0)
+            .min_width(380.0)
+            .min_height(420.0)
             .show(ctx, |ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(8.0, 6.0);
+                egui::ScrollArea::vertical()
+                    .id_salt("pocketcam-settings")
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| {
                 let mut next = self.shared.settings.lock().clone();
                 let listen = self.shared.listen_port.load(Ordering::Relaxed);
                 let mut changed = false;
@@ -378,10 +390,7 @@ impl PocketCamApp {
                     "WebRTC",
                     "STUN is optional. Same-LAN setups work with it off. On sends ICE to Google.",
                     |ui| {
-                        if ui
-                            .checkbox(&mut next.stun, "Use Google STUN (stun.l.google.com)")
-                            .changed()
-                        {
+                        if toggle(ui, &mut next.stun, "Use Google STUN (stun.l.google.com)") {
                             changed = true;
                         }
                         ui.label(
@@ -460,14 +469,41 @@ impl PocketCamApp {
                     "Virtual camera",
                     "Lists PocketCam in OBS, Discord, and Zoom. The canvas follows Quality. After a size change, pick PocketCam again in the other app.",
                     |ui| {
-                        if ui
-                            .checkbox(
-                                &mut next.vcam_on_launch,
-                                "Start virtual camera when PocketCam launches",
-                            )
-                            .changed()
-                        {
+                        if toggle(
+                            ui,
+                            &mut next.vcam_on_launch,
+                            "Start virtual camera when PocketCam launches",
+                        ) {
                             changed = true;
+                        }
+                    },
+                );
+
+                settings_section(
+                    ui,
+                    "About",
+                    "Made by Timofey (Mapagmataas). PocketCam and Mapulse are the two desktop tools.",
+                    |ui| {
+                        ui.label(
+                            RichText::new(format!("Version {}", env!("CARGO_PKG_VERSION")))
+                                .color(TEXT),
+                        );
+                        ui.add_space(4.0);
+                        if site_card(
+                            ui,
+                            "You are here",
+                            "PocketCam",
+                            "Your phone is a Windows webcam. Scan a QR in Safari or Chrome.",
+                        ) {
+                            open_https("https://pocketcam.ma.cyou/");
+                        }
+                        if site_card(
+                            ui,
+                            "Also by Timofey",
+                            "Mapulse",
+                            "A tiny hardware monitor for Windows and Linux. Temps, fans, load and UPS.",
+                        ) {
+                            open_https("https://pulse.ma.cyou/");
                         }
                     },
                 );
@@ -479,6 +515,7 @@ impl PocketCamApp {
                         Err(e) => notice = Some(format!("Could not save settings: {e:#}")),
                     }
                 }
+                });
             });
         self.show_settings = open;
         if let Some(msg) = notice {
@@ -511,16 +548,128 @@ fn settings_section(
     add_contents: impl FnOnce(&mut egui::Ui),
 ) {
     Frame::new()
-        .fill(CARD)
+        .fill(Color32::from_white_alpha(6))
+        .stroke(Stroke::new(1.0_f32, Color32::from_white_alpha(12)))
         .inner_margin(Margin::symmetric(12, 10))
-        .corner_radius(8.0)
+        .corner_radius(10.0)
         .show(ui, |ui| {
-            ui.label(RichText::new(title).strong().size(14.0));
+            ui.set_width(ui.available_width());
+            ui.label(
+                RichText::new(title.to_uppercase())
+                    .small()
+                    .strong()
+                    .color(MUTED),
+            );
+            ui.add_space(2.0);
             ui.label(RichText::new(desc).size(12.0).color(MUTED));
             ui.add_space(6.0);
             add_contents(ui);
         });
     ui.add_space(8.0);
+}
+
+fn toggle(ui: &mut egui::Ui, on: &mut bool, label: &str) -> bool {
+    let mut changed = false;
+    ui.horizontal(|ui| {
+        let (rect, resp) = ui.allocate_exact_size(Vec2::new(34.0, 18.0), Sense::click());
+        let t = ui.ctx().animate_bool_responsive(resp.id, *on);
+        let track = lerp(Color32::from_gray(58), ACCENT, t);
+        ui.painter().rect_filled(rect, 9.0, track);
+        let x = egui::lerp(rect.left() + 9.0..=rect.right() - 9.0, t);
+        ui.painter()
+            .circle_filled(Pos2::new(x, rect.center().y), 6.5, Color32::WHITE);
+        let lab = ui.add(egui::Label::new(RichText::new(label).color(TEXT)).sense(Sense::click()));
+        if (resp.clicked() || lab.clicked()) && ui.is_enabled() {
+            *on = !*on;
+            changed = true;
+        }
+        if resp.hovered() || lab.hovered() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+        }
+    });
+    changed
+}
+
+fn lerp(a: Color32, b: Color32, t: f32) -> Color32 {
+    let t = t.clamp(0.0, 1.0);
+    let f = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
+    Color32::from_rgb(f(a.r(), b.r()), f(a.g(), b.g()), f(a.b(), b.b()))
+}
+
+fn site_card(ui: &mut egui::Ui, kicker: &str, title: &str, body: &str) -> bool {
+    let resp = Frame::new()
+        .fill(Color32::from_white_alpha(8))
+        .stroke(Stroke::new(1.0_f32, ACCENT.gamma_multiply(0.35)))
+        .corner_radius(10.0)
+        .inner_margin(Margin::symmetric(10, 8))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.label(
+                RichText::new(kicker.to_uppercase())
+                    .small()
+                    .strong()
+                    .color(ACCENT),
+            );
+            ui.label(RichText::new(title).size(16.0).color(TEXT));
+            ui.label(RichText::new(body).small().color(MUTED));
+        })
+        .response
+        .interact(Sense::click());
+    if resp.hovered() {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
+    ui.add_space(6.0);
+    resp.clicked()
+}
+
+fn open_https(url: &str) {
+    if url.starts_with("https://") {
+        let _ = std::process::Command::new("explorer").arg(url).spawn();
+    }
+}
+
+/// Segoe UI for text and Bahnschrift for figures, same as Mapulse.
+fn install_fonts(ctx: &egui::Context) {
+    use egui::{FontData, FontDefinitions, FontFamily};
+    let windir = std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into());
+    let load = |name: &str| std::fs::read(format!(r"{windir}\Fonts\{name}")).ok();
+    let mut fonts = FontDefinitions::default();
+    if let Some(bytes) = load("segoeui.ttf") {
+        fonts
+            .font_data
+            .insert("segoe".into(), FontData::from_owned(bytes).into());
+        fonts
+            .families
+            .entry(FontFamily::Proportional)
+            .or_default()
+            .insert(0, "segoe".into());
+    }
+    let mut num = Vec::new();
+    if let Some(bytes) = load("bahnschrift.ttf") {
+        fonts
+            .font_data
+            .insert("bahn".into(), FontData::from_owned(bytes).into());
+        num.push("bahn".into());
+    }
+    num.extend(
+        fonts
+            .families
+            .get(&FontFamily::Proportional)
+            .cloned()
+            .unwrap_or_default(),
+    );
+    fonts.families.insert(FontFamily::Name("num".into()), num);
+    let prop = fonts
+        .families
+        .get(&FontFamily::Proportional)
+        .cloned()
+        .unwrap_or_default();
+    fonts.families.insert(FontFamily::Monospace, prop);
+    ctx.set_fonts(fonts);
+}
+
+fn num_font(size: f32) -> FontId {
+    FontId::new(size, egui::FontFamily::Name("num".into()))
 }
 
 impl eframe::App for PocketCamApp {
@@ -598,14 +747,14 @@ impl eframe::App for PocketCamApp {
             )
         };
         let (phase, url, token, lan_ip, consumed, grace_left, nic_warning) = pairing;
-        self.shared.preview.record_on.store(
-            self.shared.record.is_on(),
-            Ordering::Relaxed,
-        );
-        self.shared.preview.vcam_on.store(
-            self.shared.vcam.is_on(),
-            Ordering::Relaxed,
-        );
+        self.shared
+            .preview
+            .record_on
+            .store(self.shared.record.is_on(), Ordering::Relaxed);
+        self.shared
+            .preview
+            .vcam_on
+            .store(self.shared.vcam.is_on(), Ordering::Relaxed);
         let qid = self.shared.stats.lock().selected_quality.clone();
         self.shared.preview.set_camera_quality(&qid);
         let hidden = !self.shared.preview.window_shown();
@@ -704,7 +853,7 @@ impl eframe::App for PocketCamApp {
                 Frame::new()
                     .fill(PANEL)
                     .inner_margin(Margin::symmetric(16, 10))
-                    .stroke(Stroke::new(1.0_f32, Color32::from_rgb(39, 39, 46))),
+                    .stroke(Stroke::new(1.0_f32, LINE)),
             )
             .show(ctx, |ui| {
                     ui.horizontal(|ui| {
@@ -714,8 +863,13 @@ impl eframe::App for PocketCamApp {
                                 .fit_to_exact_size(Vec2::splat(22.0)),
                         );
                     }
-                    ui.heading("PocketCam");
-                    ui.add_space(8.0);
+                    ui.label(RichText::new("PocketCam").size(18.0).strong().color(TEXT));
+                    ui.label(
+                        RichText::new(env!("CARGO_PKG_VERSION"))
+                            .small()
+                            .color(MUTED),
+                    );
+                    ui.add_space(4.0);
                     if ui
                         .add_sized([80.0, 26.0], egui::Button::new("Settings"))
                         .clicked()
@@ -738,8 +892,15 @@ impl eframe::App for PocketCamApp {
                         } else {
                             "Start virtual camera"
                         };
+                        let vcam_btn = egui::Button::new(RichText::new(vcam_label).color(TEXT)).fill(
+                            if vcam_on {
+                                LIVE.gamma_multiply(0.28)
+                            } else {
+                                ACCENT.gamma_multiply(0.85)
+                            },
+                        );
                         if ui
-                            .add_sized([158.0, 28.0], egui::Button::new(vcam_label))
+                            .add_sized([168.0, 28.0], vcam_btn)
                             .on_hover_text(
                                 "Lists PocketCam in Windows. Uses the Quality you picked (same as the phone and recordings). OBS may need to re-select after a size change.",
                             )
@@ -767,8 +928,15 @@ impl eframe::App for PocketCamApp {
                                 self.shared.settings.lock().recordings_dir().display()
                             )
                         };
+                        let rec_btn = egui::Button::new(RichText::new(rec).color(TEXT)).fill(
+                            if recording {
+                                DANGER.gamma_multiply(0.55)
+                            } else {
+                                Color32::from_white_alpha(10)
+                            },
+                        );
                         if ui
-                            .add_sized([100.0, 28.0], egui::Button::new(rec))
+                            .add_sized([108.0, 28.0], rec_btn)
                             .on_hover_text(rec_hover)
                             .clicked()
                         {
@@ -839,7 +1007,7 @@ impl eframe::App for PocketCamApp {
                 Frame::new()
                     .fill(PANEL)
                     .inner_margin(Margin::symmetric(12, 8))
-                    .stroke(Stroke::new(1.0_f32, Color32::from_rgb(39, 39, 46))),
+                    .stroke(Stroke::new(1.0_f32, LINE)),
             )
             .show(ctx, |ui| {
                 egui::ScrollArea::vertical()
@@ -852,7 +1020,13 @@ impl eframe::App for PocketCamApp {
                         ui.spacing_mut().item_spacing = Vec2::new(6.0, 4.0);
                         ui.spacing_mut().button_padding = Vec2::new(8.0, 4.0);
 
-                        ui.label(RichText::new("Connect").strong().size(13.0));
+                        ui.label(
+                            RichText::new("CONNECT")
+                                .small()
+                                .strong()
+                                .color(MUTED),
+                        );
+                        ui.label(RichText::new("Same Wi-Fi. The phone page is the browser.").size(12.0).color(MUTED));
                         match &listen {
                             ListenState::Starting => {
                                 ui.label(
@@ -1009,7 +1183,12 @@ impl eframe::App for PocketCamApp {
                         }
 
                         ui.separator();
-                        ui.label(RichText::new("Phone").strong().size(13.0));
+                        ui.label(
+                            RichText::new("PHONE")
+                                .small()
+                                .strong()
+                                .color(MUTED),
+                        );
                         ui.label(RichText::new("Camera").size(11.0).color(MUTED));
                         camera_combo(ui, &self.shared, &self.cmds);
                         let gap = ui.spacing().item_spacing.x;
@@ -1148,10 +1327,7 @@ impl eframe::App for PocketCamApp {
                         ui.painter().image(
                             tex.id(),
                             dest,
-                            Rect::from_min_max(
-                                Pos2::new(du, dv),
-                                Pos2::new(1.0 - du, 1.0 - dv),
-                            ),
+                            Rect::from_min_max(Pos2::new(du, dv), Pos2::new(1.0 - du, 1.0 - dv)),
                             Color32::WHITE,
                         );
                     }
@@ -1194,11 +1370,12 @@ fn waiting_overlay(
         Align2::CENTER_BOTTOM,
         "Waiting for phone",
         FontId::proportional(22.0),
-        MUTED,
+        TEXT,
     );
 
     if let Some(tex) = qr {
-        ui.painter().rect_filled(qr_rect.expand(pad), 10.0, Color32::WHITE);
+        ui.painter()
+            .rect_filled(qr_rect.expand(pad), 10.0, Color32::WHITE);
         ui.painter().image(
             tex.id(),
             qr_rect,
@@ -1227,8 +1404,8 @@ fn waiting_overlay(
         Pos2::new(c.x, qr_rect.bottom() + pad + 18.0),
         Align2::CENTER_TOP,
         display_token(token),
-        FontId::monospace(28.0),
-        Color32::WHITE,
+        num_font(28.0),
+        TEXT,
     );
     ui.painter().text(
         Pos2::new(c.x, qr_rect.bottom() + pad + 72.0),
@@ -1245,7 +1422,8 @@ fn waiting_overlay(
 
 fn preview_off_overlay(ui: &egui::Ui, rect: Rect, live: bool, vcam: bool, record: bool) {
     let c = rect.center();
-    ui.painter().rect_filled(rect, 0.0, Color32::from_black_alpha(120));
+    ui.painter()
+        .rect_filled(rect, 0.0, Color32::from_black_alpha(120));
     ui.painter().text(
         c - Vec2::new(0.0, 12.0),
         Align2::CENTER_CENTER,
@@ -1334,7 +1512,14 @@ fn phase_chip(ui: &mut egui::Ui, phase: PairPhase, consumed: bool, grace: bool) 
             PairPhase::Live => ("Live", LIVE),
         }
     };
-    ui.colored_label(color, label);
+    let galley = ui
+        .painter()
+        .layout_no_wrap(label.to_string(), FontId::proportional(13.0), color);
+    let pad = Vec2::new(10.0, 4.0);
+    let (rect, _) = ui.allocate_exact_size(galley.size() + pad * 2.0, Sense::hover());
+    ui.painter()
+        .rect_filled(rect, 99.0, color.gamma_multiply(0.16));
+    ui.painter().galley(rect.left_top() + pad, galley, color);
 }
 
 fn preview_hint(shared: &Shared) -> String {
@@ -1418,10 +1603,7 @@ fn adapter_combo(ui: &mut egui::Ui, shared: &Shared) -> Option<String> {
         .width(combo_width(ui))
         .truncate()
         .show_ui(ui, |ui| {
-            if ui
-                .selectable_label(selected.is_none(), "Auto")
-                .clicked()
-            {
+            if ui.selectable_label(selected.is_none(), "Auto").clicked() {
                 next.adapter = None;
                 changed = true;
             }
@@ -1745,7 +1927,12 @@ fn debug_job(shared: &Shared, phase: PairPhase, sys: SysLoad) -> LayoutJob {
         } else {
             Color32::WHITE
         };
-        append(&mut job, &format!("  dec {:>4.0} ms", s.decode_ms), c, &font);
+        append(
+            &mut job,
+            &format!("  dec {:>4.0} ms", s.decode_ms),
+            c,
+            &font,
+        );
     }
     if s.stalled {
         append(&mut job, "  STALL", DANGER, &font);
@@ -1799,7 +1986,10 @@ fn debug_job(shared: &Shared, phase: PairPhase, sys: SysLoad) -> LayoutJob {
     append(&mut job, " (", Color32::WHITE, &font);
     append(
         &mut job,
-        &format!("{:.0}% {:.1}/{:.0} GB", sys.ram_pct, sys.ram_used_gb, sys.ram_total_gb),
+        &format!(
+            "{:.0}% {:.1}/{:.0} GB",
+            sys.ram_pct, sys.ram_used_gb, sys.ram_total_gb
+        ),
         level(sys.ram_pct, 80.0, 90.0),
         &font,
     );
@@ -1811,13 +2001,7 @@ fn debug_job(shared: &Shared, phase: PairPhase, sys: SysLoad) -> LayoutJob {
     job
 }
 
-fn append_net_line(
-    job: &mut LayoutJob,
-    s: &StreamStats,
-    sys: &SysLoad,
-    live: bool,
-    font: &FontId,
-) {
+fn append_net_line(job: &mut LayoutJob, s: &StreamStats, sys: &SysLoad, live: bool, font: &FontId) {
     append(job, "\n", Color32::WHITE, font);
     append(job, "NET ↓", Color32::WHITE, font);
     let app_down = if live { s.bitrate_kbps } else { 0.0 };
@@ -1828,7 +2012,12 @@ fn append_net_line(
     };
     append(job, &fmt_rate(app_down), net_c, font);
     if s.pkt_pps > 0.0 && live {
-        append(job, &format!(" {:>3.0}p/s", s.pkt_pps), Color32::WHITE, font);
+        append(
+            job,
+            &format!(" {:>3.0}p/s", s.pkt_pps),
+            Color32::WHITE,
+            font,
+        );
     }
     append(job, "  (↓", Color32::WHITE, font);
     append(job, &fmt_rate(sys.nic_down_kbps), Color32::WHITE, font);
@@ -1850,7 +2039,13 @@ fn append_gpu_line(job: &mut LayoutJob, sys: &SysLoad, _live: bool, font: &FontI
     append_eng(job, font, "  vdec ", sys.gpu_vdec_app, sys.gpu_vdec_sys);
     append_eng(job, font, "  vp ", sys.gpu_vp_app, sys.gpu_vp_sys);
     if sys.gpu_compute_sys >= 0.5 || sys.gpu_compute_app >= 0.5 {
-        append_eng(job, font, "  cmp ", sys.gpu_compute_app, sys.gpu_compute_sys);
+        append_eng(
+            job,
+            font,
+            "  cmp ",
+            sys.gpu_compute_app,
+            sys.gpu_compute_sys,
+        );
     }
     if sys.gpu_vram_budget_mb > 1.0 {
         append(job, "  ", Color32::WHITE, font);

@@ -8,11 +8,9 @@ use windows::Win32::Graphics::Gdi::{
     CreateBitmap, CreateDIBSection, DeleteObject, GetDC, ReleaseDC, BITMAPINFO, BITMAPINFOHEADER,
     BI_RGB, DIB_RGB_COLORS, HDC,
 };
-use windows::Win32::System::Registry::{
-    RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_DWORD,
-};
+use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_DWORD};
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateIconIndirect, DestroyIcon, FindWindowW, SendMessageW, ICONINFO, HICON, ICON_BIG,
+    CreateIconIndirect, DestroyIcon, FindWindowW, SendMessageW, HICON, ICONINFO, ICON_BIG,
     ICON_SMALL, WM_SETICON,
 };
 
@@ -87,7 +85,8 @@ pub fn raster(size: u32, light_theme: bool) -> Result<Vec<u8>> {
 
 pub fn raster_color(size: u32, color: &str) -> Result<Vec<u8>> {
     let svg = SVG.replace("currentColor", color);
-    let tree = usvg::Tree::from_str(&svg, &usvg::Options::default()).context("parse images/pocketcam.svg")?;
+    let tree = usvg::Tree::from_str(&svg, &usvg::Options::default())
+        .context("parse images/pocketcam.svg")?;
     let sz = tree.size();
     let dim = sz.width().max(sz.height()).max(1.0);
     let scale = size as f32 / dim;
@@ -129,8 +128,18 @@ pub fn apply_window_icons(_light_theme: bool, small: HICON, big: HICON) {
         if hwnd.0.is_null() {
             return;
         }
-        SendMessageW(hwnd, WM_SETICON, WPARAM(ICON_SMALL as usize), LPARAM(small.0 as isize));
-        SendMessageW(hwnd, WM_SETICON, WPARAM(ICON_BIG as usize), LPARAM(big.0 as isize));
+        SendMessageW(
+            hwnd,
+            WM_SETICON,
+            WPARAM(ICON_SMALL as usize),
+            LPARAM(small.0 as isize),
+        );
+        SendMessageW(
+            hwnd,
+            WM_SETICON,
+            WPARAM(ICON_BIG as usize),
+            LPARAM(big.0 as isize),
+        );
     }
 }
 

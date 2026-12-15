@@ -105,9 +105,7 @@ impl PreviewHostStress {
             }
             Self::Ram => "Preview off — host memory is too high.",
             Self::Proc => "Preview off — PocketCam memory is too high.",
-            Self::Gpu => {
-                "Preview off — GPU is maxed. Virtual camera and record stay native."
-            }
+            Self::Gpu => "Preview off — GPU is maxed. Virtual camera and record stay native.",
             Self::Vram => "Preview off — GPU memory is too high.",
             Self::Decode => {
                 "Preview off — decode is too slow. Virtual camera and record stay native."
@@ -118,9 +116,7 @@ impl PreviewHostStress {
     pub fn hold(self) -> Duration {
         match self {
             Self::Ram | Self::Proc | Self::Vram => Duration::from_millis(250),
-            Self::Cpu | Self::AppCpu | Self::Gpu | Self::Decode => {
-                Duration::from_millis(800)
-            }
+            Self::Cpu | Self::AppCpu | Self::Gpu | Self::Decode => Duration::from_millis(800),
         }
     }
 
@@ -461,9 +457,7 @@ fn fill_gpu(load: &mut SysLoad, pdh: Option<&GpuPdh>, pid: u32) {
                             }
                             hits.push(GpuHit {
                                 pid: instance_pid(&name).unwrap_or(0),
-                                luid_key: instance_luid_key(&name)
-                                    .unwrap_or_default()
-                                    .to_string(),
+                                luid_key: instance_luid_key(&name).unwrap_or_default().to_string(),
                                 kind: engine_kind(&name),
                                 v,
                                 luid: instance_luid(&name),
@@ -477,10 +471,7 @@ fn fill_gpu(load: &mut SysLoad, pdh: Option<&GpuPdh>, pid: u32) {
 
     let luid_key = pick_luid_key(&hits, pid);
     let hits: Vec<GpuHit> = match luid_key.as_deref() {
-        Some(key) if !key.is_empty() => hits
-            .into_iter()
-            .filter(|h| h.luid_key == key)
-            .collect(),
+        Some(key) if !key.is_empty() => hits.into_iter().filter(|h| h.luid_key == key).collect(),
         _ => hits,
     };
 
@@ -618,7 +609,10 @@ fn fill_gpu_memory(load: &mut SysLoad, prefer: Option<(u32, i32)>) {
             if prefer == Some(luid) {
                 matched = Some(row.clone());
             }
-            let take = best.as_ref().map(|(d, _, _, _, _, _)| dedicated > *d).unwrap_or(true);
+            let take = best
+                .as_ref()
+                .map(|(d, _, _, _, _, _)| dedicated > *d)
+                .unwrap_or(true);
             if take {
                 best = Some(row);
             }
@@ -692,10 +686,7 @@ mod tests {
     fn system_cpu_75_drops_preview() {
         let mut s = load();
         s.cpu_pct = 76.0;
-        assert_eq!(
-            preview_host_stress(&s, 8.0),
-            Some(PreviewHostStress::Cpu)
-        );
+        assert_eq!(preview_host_stress(&s, 8.0), Some(PreviewHostStress::Cpu));
     }
 
     #[test]
@@ -703,17 +694,11 @@ mod tests {
         let mut s = load();
         s.ram_used_gb = 15.5;
         s.ram_pct = 96.0;
-        assert_eq!(
-            preview_host_stress(&s, 8.0),
-            Some(PreviewHostStress::Ram)
-        );
+        assert_eq!(preview_host_stress(&s, 8.0), Some(PreviewHostStress::Ram));
         s = load();
         s.gpu_vram_used_mb = 7800.0;
         s.gpu_vram_budget_mb = 8000.0;
-        assert_eq!(
-            preview_host_stress(&s, 8.0),
-            Some(PreviewHostStress::Vram)
-        );
+        assert_eq!(preview_host_stress(&s, 8.0), Some(PreviewHostStress::Vram));
         assert_eq!(
             preview_host_stress(&load(), 30.0),
             Some(PreviewHostStress::Decode)

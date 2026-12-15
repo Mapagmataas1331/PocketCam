@@ -20,7 +20,7 @@ use tokio::sync::Mutex as TokioMutex;
 use webrtc::peer_connection::RTCPeerConnection;
 
 use crate::pairing::PairPhase;
-use crate::preview::{quality_allowed, quality_by_id, CameraItem, merge_qualities};
+use crate::preview::{merge_qualities, quality_allowed, quality_by_id, CameraItem};
 use crate::session::SharedVideo;
 use crate::shared::{HostCmd, Shared};
 
@@ -166,9 +166,7 @@ pub async fn run(shared: Arc<Shared>, mut cmds: UnboundedReceiver<HostCmd>) -> R
     let port = shared.listen_port.load(Ordering::Relaxed);
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     if let Err(e) = std::net::TcpListener::bind(addr) {
-        let msg = format!(
-            "Cannot listen on port {port}: {e}. Another app may be using it."
-        );
+        let msg = format!("Cannot listen on port {port}: {e}. Another app may be using it.");
         tracing::error!("{msg}");
         *shared.listen.lock() = crate::shared::ListenState::Failed(msg.clone());
         anyhow::bail!("{msg}");
@@ -434,7 +432,10 @@ async fn handle_ws(socket: WebSocket, state: Arc<AppState>) {
         };
         reset_media(&state.shared);
         if let Some((gen, until)) = deadline {
-            tracing::info!("phone left; token kept for {:?}", crate::pairing::TOKEN_GRACE);
+            tracing::info!(
+                "phone left; token kept for {:?}",
+                crate::pairing::TOKEN_GRACE
+            );
             let shared = state.shared.clone();
             tokio::spawn(async move {
                 tokio::time::sleep(crate::pairing::TOKEN_GRACE).await;
@@ -455,11 +456,7 @@ async fn handle_ws(socket: WebSocket, state: Arc<AppState>) {
     }
 }
 
-async fn handle_offer(
-    state: &AppState,
-    out_tx: &UnboundedSender<String>,
-    sdp: String,
-) -> bool {
+async fn handle_offer(state: &AppState, out_tx: &UnboundedSender<String>, sdp: String) -> bool {
     tracing::info!("offer {} bytes", sdp.len());
     {
         let mut slot = state.peer.lock().await;
@@ -558,7 +555,10 @@ fn reset_media(shared: &Shared) {
         shared.vcam.write_waiting();
     }
     if shared.record.is_on() {
-        shared.preview.record_on.store(false, std::sync::atomic::Ordering::Relaxed);
+        shared
+            .preview
+            .record_on
+            .store(false, std::sync::atomic::Ordering::Relaxed);
         match shared.record.stop() {
             Some(path) if path.exists() => {
                 shared.record.push_notice(format!(

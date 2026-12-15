@@ -179,7 +179,12 @@ impl Drop for Host {
         let hwnd = TRAY_HWND.swap(0, Ordering::SeqCst);
         if hwnd != 0 {
             unsafe {
-                let _ = PostMessageW(HWND(hwnd as *mut core::ffi::c_void), WM_DESTROY, WPARAM(0), LPARAM(0));
+                let _ = PostMessageW(
+                    HWND(hwnd as *mut core::ffi::c_void),
+                    WM_DESTROY,
+                    WPARAM(0),
+                    LPARAM(0),
+                );
             }
         }
         if let Some(h) = self.tray.lock().take() {
@@ -530,12 +535,7 @@ unsafe fn popup_menu(hwnd: HWND) {
     }
     append_text(menu, rec_flags, ID_RECORD, "Record");
     if let Some(file) = &snap.rec_file {
-        append_text(
-            menu,
-            MF_STRING | MF_GRAYED | MF_DISABLED,
-            0,
-            file,
-        );
+        append_text(menu, MF_STRING | MF_GRAYED | MF_DISABLED, 0, file);
     }
     let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
     append_text(menu, MF_STRING, ID_EXIT, "Exit");
@@ -556,7 +556,12 @@ unsafe fn popup_menu(hwnd: HWND) {
     let _ = DestroyMenu(menu);
 }
 
-fn append_text(menu: HMENU, flags: windows::Win32::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, id: usize, text: &str) {
+fn append_text(
+    menu: HMENU,
+    flags: windows::Win32::UI::WindowsAndMessaging::MENU_ITEM_FLAGS,
+    id: usize,
+    text: &str,
+) {
     let wide: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
     let _ = unsafe { AppendMenuW(menu, flags, id, PCWSTR(wide.as_ptr())) };
 }
@@ -584,10 +589,10 @@ impl TraySnap {
         };
         let vcam = shared.vcam.is_on();
         let rec = shared.record.is_on();
-        let rec_file = shared.record.last_path().and_then(|p| {
-            p.file_name()
-                .map(|n| n.to_string_lossy().into_owned())
-        });
+        let rec_file = shared
+            .record
+            .last_path()
+            .and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()));
         let (q_label, max_fps, fps, live) = {
             let stats = shared.stats.lock();
             let spec = quality_by_id(&stats.selected_quality)
@@ -598,7 +603,12 @@ impl TraySnap {
                 .unwrap_or(true);
             let fps = if stalled { 0.0 } else { stats.fps };
             let live = stats.last_frame.is_some() && !stalled;
-            (format!("{}p {}", spec.height, spec.fps), spec.fps, fps, live)
+            (
+                format!("{}p {}", spec.height, spec.fps),
+                spec.fps,
+                fps,
+                live,
+            )
         };
         let status_line = if live {
             format!("{q_label}  ·  {fps:.0} fps")
@@ -639,7 +649,10 @@ fn request_balloon(msg: &str, warn: bool) {
 }
 
 fn already_running_box() {
-    let title: Vec<u16> = "PocketCam".encode_utf16().chain(std::iter::once(0)).collect();
+    let title: Vec<u16> = "PocketCam"
+        .encode_utf16()
+        .chain(std::iter::once(0))
+        .collect();
     let body: Vec<u16> = "PocketCam is already running, but the window could not be shown. Use the PocketCam icon in the notification area, then Show window."
         .encode_utf16()
         .chain(std::iter::once(0))

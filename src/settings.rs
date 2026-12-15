@@ -235,8 +235,14 @@ mod tests {
         assert!(is_virtual_lan(Ipv4Addr::new(172, 18, 0, 1)));
         assert!(is_virtual_lan(Ipv4Addr::new(192, 168, 56, 1)));
         assert!(!is_virtual_lan(Ipv4Addr::new(192, 168, 1, 10)));
-        assert!(is_virtual_adapter("vEthernet (WSL)", Ipv4Addr::new(172, 22, 32, 1)));
-        assert!(is_virtual_adapter("VMware Network Adapter VMnet8", Ipv4Addr::new(192, 168, 79, 1)));
+        assert!(is_virtual_adapter(
+            "vEthernet (WSL)",
+            Ipv4Addr::new(172, 22, 32, 1)
+        ));
+        assert!(is_virtual_adapter(
+            "VMware Network Adapter VMnet8",
+            Ipv4Addr::new(192, 168, 79, 1)
+        ));
         assert!(!is_virtual_adapter("Wi-Fi", Ipv4Addr::new(192, 168, 1, 20)));
     }
 

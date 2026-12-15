@@ -119,9 +119,7 @@ impl Vcam {
         self.write_waiting();
         let recreated = self.publish(replace)?;
         self.on.store(true, Ordering::Relaxed);
-        tracing::info!(
-            "virtual camera on {width}×{height} @ {fps} (NV12 ring {DEFAULT_PATH})"
-        );
+        tracing::info!("virtual camera on {width}×{height} @ {fps} (NV12 ring {DEFAULT_PATH})");
         Ok(VcamStart {
             replaced: recreated && existed,
             width,
@@ -217,12 +215,13 @@ impl Vcam {
                 CLSID,
                 None,
             )
-            .context("MFCreateVirtualCamera — is VirtualCameraMediaSource.dll registered in HKLM?")?;
+            .context(
+                "MFCreateVirtualCamera — is VirtualCameraMediaSource.dll registered in HKLM?",
+            )?;
             if let Ok(attrs) = cam.cast::<IMFAttributes>() {
                 let _ = attrs.SetUINT32(&VCAM_KIND, 0);
             }
-            cam.Start(None)
-                .context("IMFVirtualCamera::Start")?;
+            cam.Start(None).context("IMFVirtualCamera::Start")?;
             *self.cam.lock() = Some(Camera(cam));
             Ok(true)
         }
@@ -237,13 +236,7 @@ impl Vcam {
         }
     }
 
-    pub fn write_contain(
-        &self,
-        src: &[u8],
-        src_w: u32,
-        src_h: u32,
-        dst: &mut Vec<u8>,
-    ) {
+    pub fn write_contain(&self, src: &[u8], src_w: u32, src_h: u32, dst: &mut Vec<u8>) {
         if !self.is_on() {
             return;
         }

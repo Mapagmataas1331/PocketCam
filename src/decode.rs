@@ -121,8 +121,7 @@ impl MfH264Decoder {
                 last_oom_log: None,
             };
             dec.pick_nv12()?;
-            dec.transform
-                .ProcessMessage(MFT_MESSAGE_COMMAND_FLUSH, 0)?;
+            dec.transform.ProcessMessage(MFT_MESSAGE_COMMAND_FLUSH, 0)?;
             dec.transform
                 .ProcessMessage(MFT_MESSAGE_NOTIFY_BEGIN_STREAMING, 0)?;
             dec.transform
@@ -241,9 +240,8 @@ impl MfH264Decoder {
 
     unsafe fn build_color_converter(&self) -> Result<IMFTransform> {
         let nv12 = self.transform.GetOutputCurrentType(0)?;
-        let conv: IMFTransform =
-            CoCreateInstance(&CColorConvertDMO, None, CLSCTX_INPROC_SERVER)
-                .context("CColorConvertDMO")?;
+        let conv: IMFTransform = CoCreateInstance(&CColorConvertDMO, None, CLSCTX_INPROC_SERVER)
+            .context("CColorConvertDMO")?;
         conv.SetInputType(0, &nv12, 0)?;
 
         let size = nv12.GetUINT64(&MF_MT_FRAME_SIZE).unwrap_or(0);
@@ -281,7 +279,7 @@ impl MfH264Decoder {
             Ok(()) => {}
             Err(e) if e.code() == MF_E_NOTACCEPTING => {
                 let _ = self.drain_color_rgb(false, out)?;
-                    match self
+                match self
                     .color
                     .as_ref()
                     .context("no color converter")?
@@ -420,7 +418,9 @@ impl MfH264Decoder {
                         s.last_frame = Some(now);
                         s.decoded += 1;
                         s.fps_count += 1;
-                        if s.fps_origin.map(|t| t.elapsed() >= Duration::from_secs(1)).unwrap_or(true)
+                        if s.fps_origin
+                            .map(|t| t.elapsed() >= Duration::from_secs(1))
+                            .unwrap_or(true)
                         {
                             let dt = s
                                 .fps_origin
@@ -533,8 +533,7 @@ impl MfH264Decoder {
                 let mut pixels = std::mem::take(&mut self.rgb_scratch);
                 pixels.clear();
                 let src_long = self.src_long();
-                let native_ok =
-                    rgb == PreviewRgb::Native && src_long <= 1920 && !self.color_oom;
+                let native_ok = rgb == PreviewRgb::Native && src_long <= 1920 && !self.color_oom;
                 if native_ok {
                     self.attach_color_converter();
                 }
@@ -601,11 +600,7 @@ impl MfH264Decoder {
     }
 
     unsafe fn pack_to_ring(&mut self, sample: &IMFSample, vcam: &Vcam) -> Result<()> {
-        let (cw, ch) = pack_nv12_contiguous(
-            sample,
-            &self.layout,
-            &mut self.nv12_crop,
-        )?;
+        let (cw, ch) = pack_nv12_contiguous(sample, &self.layout, &mut self.nv12_crop)?;
         if cw < 2 || ch < 2 {
             return Ok(());
         }
@@ -633,7 +628,9 @@ unsafe fn sample_from_bytes(data: &[u8]) -> Result<IMFSample> {
 
 unsafe fn read_aperture(t: &IMFMediaType) -> Option<(i32, i32, i32, i32)> {
     for key in [&MF_MT_MINIMUM_DISPLAY_APERTURE, &MF_MT_GEOMETRIC_APERTURE] {
-        let Ok(size) = t.GetBlobSize(key) else { continue };
+        let Ok(size) = t.GetBlobSize(key) else {
+            continue;
+        };
         if (size as usize) < std::mem::size_of::<MFVideoArea>() {
             continue;
         }
@@ -1005,14 +1002,7 @@ unsafe fn copy_nv12_cropped(
     let cur_len = buf.GetCurrentLength().unwrap_or(0) as usize;
 
     if let Ok(buf2d) = buf.cast::<IMF2DBuffer>() {
-        match copy_from_2d(
-            &buf2d,
-            layout,
-            max_len.max(cur_len),
-            logged,
-            max_long,
-            out,
-        ) {
+        match copy_from_2d(&buf2d, layout, max_len.max(cur_len), logged, max_long, out) {
             Ok(v) => return Ok(v),
             Err(e) => tracing::debug!("NV12 Lock2D fallback: {e:#}"),
         }

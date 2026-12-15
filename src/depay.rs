@@ -169,7 +169,8 @@ impl H264Depay {
             return None;
         }
         if has_slice_type(&out, 5) && !has_slice_type(&out, 7) && !self.sps.is_empty() {
-            let mut with_params = Vec::with_capacity(self.sps.len() + self.pps.len() + out.len() + 8);
+            let mut with_params =
+                Vec::with_capacity(self.sps.len() + self.pps.len() + out.len() + 8);
             with_params.extend_from_slice(&START);
             with_params.extend_from_slice(&self.sps);
             if !self.pps.is_empty() {

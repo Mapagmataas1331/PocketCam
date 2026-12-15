@@ -8,7 +8,7 @@ license-file = "LICENSE"
 
 [package]
 name = "pocketcam"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 license-file.workspace = true
 description = "Use a phone browser as a Windows webcam"

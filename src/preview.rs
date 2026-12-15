@@ -372,11 +372,9 @@ pub fn quality_id_for(height: u32, fps: u32) -> String {
 }
 
 pub fn size_avail(items: &[CameraItem], height: u32) -> Avail {
-    QUALITY_FPS
-        .iter()
-        .fold(Avail::No, |acc, fps| {
-            acc.fold(avail_of(items, &quality_id_for(height, *fps)))
-        })
+    QUALITY_FPS.iter().fold(Avail::No, |acc, fps| {
+        acc.fold(avail_of(items, &quality_id_for(height, *fps)))
+    })
 }
 
 pub fn fps_avail(items: &[CameraItem], height: u32, fps: u32) -> Avail {
@@ -565,11 +563,7 @@ impl StreamStats {
     }
 
     pub fn oom_visible(&self) -> bool {
-        self.oom
-            && self
-                .oom_until
-                .map(|t| Instant::now() < t)
-                .unwrap_or(false)
+        self.oom && self.oom_until.map(|t| Instant::now() < t).unwrap_or(false)
     }
 
     fn bump(recent: &mut u64, until: &mut Option<Instant>, n: u64) {

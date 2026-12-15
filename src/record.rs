@@ -241,10 +241,9 @@ fn ingest_au(
                 "record continued {} after orientation change",
                 path.display()
             );
-            notices.lock().push(format!(
-                "Phone rotated — recording {}",
-                path.display()
-            ));
+            notices
+                .lock()
+                .push(format!("Phone rotated — recording {}", path.display()));
             *mux = Some(Mux::create(path)?);
             *last_at = Some(at);
             let _ = mux.as_mut().unwrap().push(bytes, *last_dur, true)?;
@@ -370,7 +369,11 @@ impl Mux {
 
     fn push(&mut self, annex_b: &[u8], dur: u32, sync: bool) -> Result<Push> {
         if let Some((sps, pps)) = sps_pps(annex_b) {
-            let changed = self.descs.last().map(|d| d.sps.as_slice() != sps).unwrap_or(true);
+            let changed = self
+                .descs
+                .last()
+                .map(|d| d.sps.as_slice() != sps)
+                .unwrap_or(true);
             if changed {
                 if !sync && !self.descs.is_empty() {
                     return Ok(Push::Dropped);
@@ -557,9 +560,7 @@ fn moov_box(samples: &[Sample], descs: &[Desc], chunks: &[Chunk]) -> Result<Vec<
 }
 
 fn identity_matrix(b: &mut Vec<u8>) {
-    const M: [u32; 9] = [
-        0x00010000, 0, 0, 0, 0x00010000, 0, 0, 0, 0x40000000,
-    ];
+    const M: [u32; 9] = [0x00010000, 0, 0, 0, 0x00010000, 0, 0, 0, 0x40000000];
     for v in M {
         b.extend_from_slice(&v.to_be_bytes());
     }

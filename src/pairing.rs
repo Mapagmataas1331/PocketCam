@@ -31,9 +31,7 @@ impl AcceptError {
 
     pub fn message(&self) -> &'static str {
         match self {
-            Self::Unknown => {
-                "That token does not match. Type the code shown on the PC."
-            }
+            Self::Unknown => "That token does not match. Type the code shown on the PC.",
             Self::Used => {
                 "This token was already used. Tap New session on the PC and type the new code."
             }
@@ -100,7 +98,11 @@ impl Pairing {
     }
 }
 
-fn endpoint(settings: &Settings, listen_port: u16, token: &str) -> (String, String, Option<String>) {
+fn endpoint(
+    settings: &Settings,
+    listen_port: u16,
+    token: &str,
+) -> (String, String, Option<String>) {
     let nics = crate::settings::list_adapters();
     let stale = settings
         .adapter
@@ -113,9 +115,7 @@ fn endpoint(settings: &Settings, listen_port: u16, token: &str) -> (String, Stri
             let lan_ip = ip.to_string();
             let url = format!("https://{lan_ip}:{listen_port}/connect/{token}");
             let nic_warning = if stale {
-                Some(format!(
-                    "Saved adapter is gone. QR uses Auto {lan_ip}."
-                ))
+                Some(format!("Saved adapter is gone. QR uses Auto {lan_ip}."))
             } else {
                 None
             };

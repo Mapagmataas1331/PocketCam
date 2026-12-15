@@ -13,16 +13,16 @@ use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::{
     CloseHandle, LocalFree, GENERIC_READ, GENERIC_WRITE, HANDLE, INVALID_HANDLE_VALUE,
 };
-use windows::Win32::Storage::FileSystem::{
-    CreateFileW, GetFileSizeEx, SetEndOfFile, SetFilePointerEx, FILE_ATTRIBUTE_NORMAL, FILE_BEGIN,
-    FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_ALWAYS,
-};
 use windows::Win32::Security::Authorization::{
-    ConvertStringSecurityDescriptorToSecurityDescriptorW, SetNamedSecurityInfoW, SE_FILE_OBJECT,
-    SDDL_REVISION_1,
+    ConvertStringSecurityDescriptorToSecurityDescriptorW, SetNamedSecurityInfoW, SDDL_REVISION_1,
+    SE_FILE_OBJECT,
 };
 use windows::Win32::Security::{
     GetSecurityDescriptorDacl, ACL, DACL_SECURITY_INFORMATION, PSECURITY_DESCRIPTOR,
+};
+use windows::Win32::Storage::FileSystem::{
+    CreateFileW, GetFileSizeEx, SetEndOfFile, SetFilePointerEx, FILE_ATTRIBUTE_NORMAL, FILE_BEGIN,
+    FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_ALWAYS,
 };
 use windows::Win32::System::Memory::{
     CreateFileMappingW, MapViewOfFile, UnmapViewOfFile, FILE_MAP_ALL_ACCESS, PAGE_READWRITE,
@@ -209,18 +209,11 @@ impl RingWriter {
             }
             grant_frame_server_acl(path);
 
-            let mapping = CreateFileMappingW(
-                file,
-                None,
-                PAGE_READWRITE,
-                0,
-                bytes,
-                PCWSTR::null(),
-            )
-            .map_err(|e| {
-                let _ = CloseHandle(file);
-                std::io::Error::from_raw_os_error(win32_code(e))
-            })?;
+            let mapping = CreateFileMappingW(file, None, PAGE_READWRITE, 0, bytes, PCWSTR::null())
+                .map_err(|e| {
+                    let _ = CloseHandle(file);
+                    std::io::Error::from_raw_os_error(win32_code(e))
+                })?;
             let view = MapViewOfFile(mapping, FILE_MAP_ALL_ACCESS, 0, 0, bytes as usize);
             if view.Value.is_null() {
                 let err = std::io::Error::last_os_error();
@@ -232,7 +225,9 @@ impl RingWriter {
             let old = header_layout(base, bytes);
             let reset = resized
                 || existing == 0
-                || old.map(|(w, h, _)| w != width || h != height).unwrap_or(true);
+                || old
+                    .map(|(w, h, _)| w != width || h != height)
+                    .unwrap_or(true);
             let mut writer = Self {
                 file,
                 mapping,
@@ -338,11 +333,7 @@ impl RingWriter {
         unsafe {
             let mut qpc = 0i64;
             let _ = QueryPerformanceCounter(&mut qpc);
-            ptr::copy_nonoverlapping(
-                (qpc as u64).to_le_bytes().as_ptr(),
-                slot.add(8),
-                8,
-            );
+            ptr::copy_nonoverlapping((qpc as u64).to_le_bytes().as_ptr(), slot.add(8), 8);
             ptr::copy_nonoverlapping(self.width.to_le_bytes().as_ptr(), slot.add(16), 4);
             ptr::copy_nonoverlapping(self.height.to_le_bytes().as_ptr(), slot.add(20), 4);
             ptr::copy_nonoverlapping((expected as u32).to_le_bytes().as_ptr(), slot.add(24), 4);
@@ -356,16 +347,19 @@ impl RingWriter {
     fn close(&mut self) {
         unsafe {
             if !self.base.is_null() {
-                let _ = UnmapViewOfFile(windows::Win32::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS {
-                    Value: self.base.cast(),
-                });
+                let _ =
+                    UnmapViewOfFile(windows::Win32::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS {
+                        Value: self.base.cast(),
+                    });
                 self.base = ptr::null_mut();
             }
             if !self.mapping.is_invalid() && self.mapping != HANDLE::default() {
                 let _ = CloseHandle(self.mapping);
                 self.mapping = HANDLE::default();
             }
-            if !self.file.is_invalid() && self.file != HANDLE::default() && self.file != INVALID_HANDLE_VALUE
+            if !self.file.is_invalid()
+                && self.file != HANDLE::default()
+                && self.file != INVALID_HANDLE_VALUE
             {
                 let _ = CloseHandle(self.file);
                 self.file = INVALID_HANDLE_VALUE;

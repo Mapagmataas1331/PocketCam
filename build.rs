@@ -34,7 +34,11 @@ fn svg_to_ico(svg_path: &Path) -> Vec<u8> {
         .map(|&size| {
             let scale = size as f32 / dim;
             let mut pixmap = tiny_skia::Pixmap::new(size, size).expect("pixmap");
-            resvg::render(&tree, tiny_skia::Transform::from_scale(scale, scale), &mut pixmap.as_mut());
+            resvg::render(
+                &tree,
+                tiny_skia::Transform::from_scale(scale, scale),
+                &mut pixmap.as_mut(),
+            );
             (size, rgba_png(pixmap.data(), size, size))
         })
         .collect();
