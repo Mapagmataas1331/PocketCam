@@ -272,6 +272,13 @@ a.tag:hover { color: var(--fg); box-shadow: inset 0 0 0 1px color-mix(in oklch, 
 .faq .ans a { color: var(--accent); text-underline-offset: 3px; }
 .faq code { font-family: var(--font-mono); font-size: .84em; padding: .08rem .35rem; border-radius: 6px; background: var(--surface-2); }
 
+/* ── same author ── */
+.family { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 720px) { .family { grid-template-columns: 1fr; } }
+.family a.card { text-decoration: none; color: inherit; }
+.family .who { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.family .here { border-color: color-mix(in oklch, var(--accent) 36%, var(--glass-border)); }
+
 /* ── footer ── */
 footer { margin-top: clamp(5rem, 11vw, 8rem); padding-bottom: 3rem; }
 .foot { position: relative; padding-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 3rem; align-items: start; }
