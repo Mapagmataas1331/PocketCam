@@ -7,16 +7,17 @@
   <script>(function(){try{var d=document.documentElement,c=('; '+document.cookie).split('; ma.theme='),s={};if(c.length>1)try{s=JSON.parse(decodeURIComponent(c[1].split(';')[0]))||{}}catch(e){}if(!s.mode)try{s=JSON.parse(localStorage.getItem('ma.theme')||'{}')||{}}catch(e){}var m=s.mode;d.classList.toggle('dark',m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));if(typeof s.accentH==='number')d.style.setProperty('--accent-h',String(s.accentH));d.classList.add('js')}catch(e){}})()</script>
   <title>PocketCam — Your phone is a Windows webcam</title>
   <meta name="description" content="Turn your iPhone or Android phone into a Windows 11 webcam. Scan a QR in Safari or Chrome — nothing to install on the phone. Same Wi-Fi, no accounts, no cloud, up to 4K60.">
-  <meta name="keywords" content="Windows 11 webcam, iPhone webcam, Android webcam, virtual camera, OBS, Discord, Zoom, Teams, WebRTC, Media Foundation, phone camera, no install">
+  <meta name="keywords" content="PocketCam, Timofey Anashin, Mapagmataas, Windows 11 webcam, iPhone webcam, Android webcam, virtual camera, OBS, Discord, Zoom, Teams, WebRTC, Media Foundation, phone camera, no install">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://pocketcam.ma.cyou/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/pocketcam.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#12141c" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
-  <meta name="author" content="Timofey - Mapagmataas">
+  <meta name="author" content="Timofey Anashin (Mapagmataas)">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PocketCam">
@@ -63,7 +64,7 @@
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "sameAs": ["https://github.com/Mapagmataas1331/PocketCam", "https://projects.ma.cyou/p/pocketcam"],
-    "author": { "@type": "Person", "name": "Timofey - Mapagmataas", "url": "https://ma.cyou/" }
+    "author": { "@id": "https://ma.cyou/#person" }
   }
   </script>
   <script type="application/ld+json">
@@ -73,7 +74,44 @@
     "name": "PocketCam",
     "url": "https://pocketcam.ma.cyou/",
     "inLanguage": "en",
-    "about": { "@id": "https://pocketcam.ma.cyou/#app" }
+    "about": { "@id": "https://pocketcam.ma.cyou/#app" },
+    "author": { "@id": "https://ma.cyou/#person" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://ma.cyou/#person",
+    "name": "Timofey Anashin",
+    "givenName": "Timofey",
+    "familyName": "Anashin",
+    "alternateName": ["Mapagmataas", "Timofey"],
+    "jobTitle": "Software & Systems Developer",
+    "description": "Software and systems developer working on BINP particle-accelerator data systems, the Mavox Vulkan voxel engine in Rust, Mapulse, PocketCam, and ESP32 embedded hardware.",
+    "url": "https://ma.cyou/",
+    "sameAs": [
+      "https://me.ma.cyou/",
+      "https://projects.ma.cyou/",
+      "https://pulse.ma.cyou/",
+      "https://pocketcam.ma.cyou/",
+      "https://github.com/Mapagmataas1331"
+    ],
+    "knowsAbout": [
+      "Software Development",
+      "Systems Programming",
+      "Rust",
+      "Vulkan",
+      "Mavox Voxel Engine",
+      "Mapulse",
+      "PocketCam",
+      "BINP Particle-Accelerator Data Systems",
+      "ESP32 Embedded Hardware",
+      "Linux",
+      "PostgreSQL",
+      "Redis",
+      "Grafana"
+    ]
   }
   </script>
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -289,7 +327,7 @@
       <div>
         <a class="foot-brand" href="https://ma.cyou/">ma<span class="tld">.cyou</span></a>
         <p>Made by Timofey (Mapagmataas). Mapulse and PocketCam are the two desktop tools on ma.cyou.</p>
-        <div class="links"><a href="https://github.com/Mapagmataas1331/PocketCam">GitHub</a><a href="https://github.com/Mapagmataas1331/PocketCam/releases">Releases</a><a href="https://projects.ma.cyou/">More projects</a><a href="https://pulse.ma.cyou/">Mapulse</a><a href="https://ma.cyou/">ma.cyou</a></div>
+        <div class="links"><a href="https://github.com/Mapagmataas1331/PocketCam">GitHub</a><a href="https://github.com/Mapagmataas1331/PocketCam/releases">Releases</a><a href="https://projects.ma.cyou/">More projects</a><a href="https://pulse.ma.cyou/">Mapulse</a><a href="https://me.ma.cyou/">Résumé</a><a href="https://ma.cyou/">ma.cyou</a></div>
       </div>
       <nav class="social" aria-label="Contact">
         <a href="https://github.com/mapagmataas1331/" target="_blank" rel="noopener noreferrer">GitHub</a>
