@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Pre-paint theme: same cookie as every ma.cyou site (ma.theme = {"mode":"dark|light|system","accentH":n}), then the system setting. -->
+  <script>(function(){try{var d=document.documentElement,c=('; '+document.cookie).split('; ma.theme='),s={};if(c.length>1)try{s=JSON.parse(decodeURIComponent(c[1].split(';')[0]))||{}}catch(e){}if(!s.mode)try{s=JSON.parse(localStorage.getItem('ma.theme')||'{}')||{}}catch(e){}var m=s.mode;d.classList.toggle('dark',m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));if(typeof s.accentH==='number')d.style.setProperty('--accent-h',String(s.accentH));d.classList.add('js')}catch(e){}})()</script>
+  <title>PocketCam — телефон как веб-камера для Windows 11</title>
+  <meta name="description" content="Превратите iPhone или Android в веб-камеру для Windows 11. Отсканируйте QR в Safari или Chrome — ничего не нужно ставить на телефон. Локальный Wi-Fi, без аккаунтов и облака, до 4K60.">
+  <meta name="keywords" content="PocketCam, Тимофей Анашин, Mapagmataas, веб-камера Windows 11, iPhone как веб-камера, Android как веб-камера, виртуальная камера, OBS, Discord, Zoom, Teams, WebRTC, без установки на телефон">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://pocketcam.ma.cyou/ru/">
+  <link rel="alternate" hreflang="en" href="https://pocketcam.ma.cyou/">
+  <link rel="alternate" hreflang="ru" href="https://pocketcam.ma.cyou/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://pocketcam.ma.cyou/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#12141c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="Timofey Anashin (Mapagmataas)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PocketCam">
+  <meta property="og:url" content="https://pocketcam.ma.cyou/ru/">
+  <meta property="og:title" content="PocketCam — телефон как веб-камера для Windows 11">
+  <meta property="og:description" content="Отсканируйте QR в Safari или Chrome — и телефон станет камерой PocketCam в OBS, Discord, Zoom и Teams. Ничего не нужно ставить на телефон.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://pocketcam.ma.cyou/images/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PocketCam: телефон как веб-камера для Windows 11. Окно PocketCam на Windows с живой картинкой с телефона рядом со страницей в браузере телефона.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PocketCam — телефон как веб-камера для Windows 11">
+  <meta name="twitter:description" content="Отсканируйте QR в Safari или Chrome. Ничего не нужно ставить на телефон. Один Wi-Fi, без аккаунтов и облака.">
+  <meta name="twitter:image" content="https://pocketcam.ma.cyou/images/og.png">
+  <meta name="twitter:image:alt" content="PocketCam: телефон как веб-камера для Windows 11. Окно PocketCam на Windows с живой картинкой с телефона рядом со страницей в браузере телефона.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://pocketcam.ma.cyou/#app",
+    "name": "PocketCam",
+    "operatingSystem": "Windows 11",
+    "softwareVersion": "0.1.2",
+    "applicationCategory": "MultimediaApplication",
+    "description": "Используйте браузер iPhone или Android как веб-камеру для Windows 11 по локальному Wi-Fi. Ничего не нужно устанавливать на телефон, без аккаунтов и облака.",
+    "url": "https://pocketcam.ma.cyou/ru/",
+    "image": "https://pocketcam.ma.cyou/images/og.png",
+    "screenshot": [
+      "https://pocketcam.ma.cyou/images/desktop-running.webp",
+      "https://pocketcam.ma.cyou/images/phone-running.webp"
+    ],
+    "downloadUrl": "https://github.com/Mapagmataas1331/PocketCam/releases/latest/download/PocketCamSetup.exe",
+    "releaseNotes": "https://github.com/Mapagmataas1331/PocketCam/releases/latest",
+    "featureList": [
+      "Браузер телефона (Safari на iPhone, Chrome на Android) выступает камерой — ничего не нужно устанавливать на телефон",
+      "Отображается как системная камера PocketCam в OBS, Discord, Zoom, Teams и стандартной Камере Windows",
+      "Только локальная сеть: без аккаунтов и без облака",
+      "От 480p до 4K, до 60 к/с; по умолчанию 1080p30",
+      "Запись исходного потока H.264 с телефона напрямую в MP4"
+    ],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "sameAs": ["https://github.com/Mapagmataas1331/PocketCam", "https://projects.ma.cyou/ru/p/pocketcam"],
+    "author": { "@id": "https://ma.cyou/#person" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PocketCam",
+    "url": "https://pocketcam.ma.cyou/ru/",
+    "inLanguage": "ru",
+    "about": { "@id": "https://pocketcam.ma.cyou/#app" },
+    "author": { "@id": "https://ma.cyou/#person" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://ma.cyou/#person",
+    "name": "Timofey Anashin",
+    "alternateName": ["Mapagmataas", "Тимофей Анашин"],
+    "url": "https://ma.cyou/"
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <div class="sky" aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="/ru/" aria-label="PocketCam — главная"><img src="/images/apple-touch-icon.png" alt="" width="30" height="30"><span>PocketCam<span class="tld">.ma.cyou</span></span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#how">Как работает</a>
+        <a href="#features">Возможности</a>
+        <a href="#faq">Частые вопросы</a>
+        <a class="nav-gh" href="https://github.com/Mapagmataas1331/PocketCam">GitHub</a>
+        <a class="nav-ma" href="https://ma.cyou/ru/">ma.cyou</a>
+        <a href="/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        <a class="nav-cta" href="#download">Скачать</a>
+        <button class="icon-btn" id="theme" type="button" aria-label="Переключить тему">
+          <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero" id="top">
+      <p class="tag rise" style="animation-delay:20ms"><span class="dot"></span>Бесплатно для Windows 11 · без приложения на телефон</p>
+      <h1 class="rise" style="animation-delay:60ms">
+        <span class="wordmark"><span class="a">Pocket</span><span class="b">Cam</span></span>
+        <span class="subtitle">Телефон как веб-камера для Windows.</span>
+      </h1>
+      <p class="lead rise" style="animation-delay:140ms">Откройте PocketCam, отсканируйте QR в Safari или Chrome и разрешите доступ к камере. OBS, Discord, Zoom, Teams и Камера Windows увидят камеру <b>PocketCam</b>. Один Wi-Fi — без аккаунтов, облака и проводов.</p>
+      <div class="cta rise" style="animation-delay:200ms">
+        <a class="btn btn-primary" href="https://github.com/Mapagmataas1331/PocketCam/releases/latest/download/PocketCamSetup.exe"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>Скачать для Windows 11</a>
+        <a class="btn btn-ghost" href="#how">Как это работает</a>
+      </div>
+      <div class="hero-meta rise" style="animation-delay:240ms">
+        <a class="tag" id="ver" href="https://github.com/Mapagmataas1331/PocketCam/releases/latest">Последний релиз</a>
+        <a class="tag" href="#faq-smartscreen">Предупреждение SmartScreen?</a>
+      </div>
+      <p class="hero-meta flow rise" style="animation-delay:260ms" aria-label="От браузера телефона к вашему ПК и в любую программу с выбором веб-камеры">
+        <span class="tag">Браузер телефона</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="tag">ваш ПК</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="tag">любое приложение с камерой</span>
+      </p>
+      <figure class="surface hero-shot rise" style="animation-delay:300ms">
+        <div class="devices">
+          <img class="pc" src="/images/desktop-running.webp" width="1280" height="831" alt="PocketCam на Windows в работе: предпросмотр живого видео с телефона" fetchpriority="high">
+          <div class="ph"><img src="/images/phone-running.webp" width="600" height="1298" alt="Страница PocketCam в Safari на телефоне с выбором камеры, разрешения и частоты кадров" fetchpriority="high"></div>
+        </div>
+      </figure>
+    </div>
+
+    <section id="how" class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Как это работает</p>
+        <h2>Три шага.</h2>
+        <p>На телефоне открывается обычная веб-страница, которую отдаёт PocketCam с вашего ПК. Просто держите её открытой во время трансляции.</p>
+      </div>
+      <ol class="steps3">
+        <li class="surface card reveal">
+          <h3>Установите на ПК</h3>
+          <p>Запустите <code>PocketCamSetup.exe</code>. Установщик зарегистрирует виртуальную камеру и правило брандмауэра для частной сети, после чего откройте PocketCam из меню «Пуск».</p>
+        </li>
+        <li class="surface card reveal">
+          <h3>Отсканируйте QR телефоном</h3>
+          <p>Откройте ссылку в Safari на iPhone или Chrome на Android. Подтвердите предупреждение о локальном сертификате этого ПК и нажмите <b>Start camera</b>.</p>
+        </li>
+        <li class="surface card reveal">
+          <h3>Выберите «PocketCam» в программе</h3>
+          <p>Укажите <b>PocketCam</b> как камеру в OBS, Discord, Zoom, Teams или стандартной Камере Windows. Готово.</p>
+        </li>
+      </ol>
+      <div class="surface shots reveal">
+        <div class="devices">
+          <figure>
+            <img src="/images/desktop-start.webp" width="1280" height="831" loading="lazy" decoding="async" alt="Окно PocketCam на Windows в ожидании подключения телефона с крупным QR-кодом и токеном сессии">
+            <figcaption>Windows — ожидание телефона, QR-код и токен</figcaption>
+          </figure>
+          <figure class="ph">
+            <img src="/images/phone-start.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Страница PocketCam на телефоне с токеном сессии и кнопкой запуска камеры">
+            <figcaption>Телефон — запуск камеры</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Возможности</p>
+        <h2>Настоящая веб-камера без приложений на телефоне.</h2>
+        <p>Всё работает напрямую между телефоном и компьютером в вашей локальной сети.</p>
+      </div>
+      <div class="bento">
+        <article class="surface card s4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3>Ноль установки на телефон</h3>
+          <p>Работает в Safari на iPhone и Chrome на Android. Можно добавить ярлык на экран «Домой», но это всё равно обычный браузер.</p>
+        </article>
+        <article class="surface card s4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+          <h3>Только ваша локальная сеть</h3>
+          <p>Видеопоток не покидает ваш Wi-Fi или точку доступа телефона. Без аккаунтов и облака. Google STUN выключен, пока вы сами его не включите.</p>
+        </article>
+        <article class="surface card s4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l5-3v10l-5-3"/><rect x="2" y="6" width="13" height="12" rx="2"/></svg></div>
+          <h3>Системная камера Windows</h3>
+          <p>Отображается как <b>PocketCam</b> в любой программе, которая умеет выбирать веб-камеру. Никаких плагинов.</p>
+        </article>
+        <article class="surface card s4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15V9l2.5 3L12 9v6M15 9h2.5a1.5 1.5 0 0 1 0 3H15v3"/></svg></div>
+          <h3>До 4K и до 60 к/с</h3>
+          <p>Выбирайте от 480p до 4K. По умолчанию — 1080p30: бесплатно и без водяных знаков.</p>
+        </article>
+        <article class="surface card s4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></div>
+          <h3>Запись исходного потока</h3>
+          <p>Сохраняет оригинальный H.264 с телефона в MP4 без повторного перекодирования — в Videos\PocketCam или в выбранную папку.</p>
+        </article>
+        <article class="surface card s4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M15 14h3"/></svg></div>
+          <h3>Работает в трее</h3>
+          <p>Закройте окно — камера продолжит работать в фоне, пока вы не выберете «Выход».</p>
+        </article>
+      </div>
+      <ul class="apps reveal" aria-label="Совместимость">
+        <li class="label">Работает с</li>
+        <li class="tag">OBS</li>
+        <li class="tag">Discord</li>
+        <li class="tag">Zoom</li>
+        <li class="tag">Teams</li>
+        <li class="tag">Камера Windows</li>
+        <li class="tag">любым приложением с камерой</li>
+      </ul>
+    </section>
+
+    <section id="download" class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Начало работы</p>
+        <h2>Что понадобится.</h2>
+        <p>PocketCam v1 — приложение для Windows 11, работающее с одним телефоном по Wi-Fi.</p>
+      </div>
+      <div class="dl">
+        <div class="surface panel reveal">
+          <h3>Требования</h3>
+          <ul class="list">
+            <li><span>ПК с Windows 11</span></li>
+            <li><span>iPhone с Safari или Android с Chrome</span></li>
+            <li><span>Телефон и ПК в <strong>одной сети Wi-Fi</strong> — либо ПК подключён к точке доступа телефона</span></li>
+            <li><span>Поддержка H.264 в браузере (Chrome и Safari отправляют его; Firefox не тестировался)</span></li>
+          </ul>
+          <p class="not"><strong>Нет в v1:</strong> подключения по USB, виртуального микрофона, Windows 10 и нескольких телефонов одновременно.</p>
+        </div>
+        <div class="surface panel reveal">
+          <h3>Установка</h3>
+          <ol class="inst">
+            <li><span>Скачайте <code>PocketCamSetup.exe</code> из последнего релиза на GitHub.</span></li>
+            <li><span>Если появится SmartScreen: <strong>Подробнее</strong> → <strong>Выполнить в любом случае</strong>.</span></li>
+            <li><span>Откройте <strong>PocketCam</strong> из меню «Пуск» и отсканируйте QR-код.</span></li>
+          </ol>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://github.com/Mapagmataas1331/PocketCam/releases/latest/download/PocketCamSetup.exe"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>Скачать для Windows 11</a>
+            <a class="btn btn-ghost" href="https://github.com/Mapagmataas1331/PocketCam/releases/latest">Список изменений</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Частые вопросы</p>
+        <h2>Решение проблем.</h2>
+      </div>
+      <div class="faq">
+        <details class="surface reveal"><summary>Почему телефон показывает предупреждение о сертификате?</summary><div class="ans"><p>Это нормально. PocketCam создаёт сертификат для <em>вашего ПК</em>, а не для публичного сайта. Подтвердите переход, и страница на телефоне откроется.</p></div></details>
+        <details class="surface reveal" id="faq-smartscreen"><summary>Windows SmartScreen заблокировал установщик.</summary><div class="ans"><p>Неподписанные сборки могут вызывать SmartScreen. Нажмите <strong>Подробнее</strong>, затем <strong>Выполнить в любом случае</strong>. Скачивайте установщик только с официальной страницы GitHub Releases.</p></div></details>
+        <details class="surface reveal"><summary>Камера остановилась, когда я заблокировал телефон или свернул браузер.</summary><div class="ans"><p>Мобильные ОС останавливают камеру, когда страница уходит в фон — так устроены iOS и Android. Держите страницу PocketCam открытой на экране; во время работы она удерживает Screen Wake Lock, чтобы экран не гас сам.</p></div></details>
+        <details class="surface reveal"><summary>Телефон не может подключиться к ПК.</summary><div class="ans"><p>Убедитесь, что оба устройства в одной сети Wi-Fi или ПК подключён к точке доступа телефона. Установщик добавляет правило брандмауэра Windows для <strong>частной</strong> сети. В PocketCam также можно выбрать нужный сетевой адрес для QR-кода.</p></div></details>
+        <details class="surface reveal"><summary>После смены разрешения пропала картинка в OBS.</summary><div class="ans"><p>После переключения между 720p, 1080p и 4K выберите PocketCam в источнике ещё раз. Перезапускать OBS не нужно.</p></div></details>
+        <details class="surface reveal"><summary>Телефон отключился. Нужен новый QR-код?</summary><div class="ans"><p>Нет. Тот же токен действует около пяти минут. Кнопка <strong>New session</strong> создаёт новую сессию, а <strong>Show QR</strong> снова показывает код.</p></div></details>
+        <details class="surface reveal"><summary>Куда сохраняются записи?</summary><div class="ans"><p>В папку <code>Videos\PocketCam</code> под именем <code>pocketcam-YYYYMMDD-HHMMSS.mp4</code> или в другую папку, выбранную в настройках. Запись начинается с ближайшего ключевого кадра.</p></div></details>
+      </div>
+    </section>
+    <section id="also" class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Тот же автор</p>
+        <h2>Две десктоп-утилиты от одного автора.</h2>
+        <p>PocketCam и Mapulse сделал Тимофей (Mapagmataas). Без аккаунтов, без облака и на таких же спокойных страницах.</p>
+      </div>
+      <div class="family">
+        <a class="surface card reveal here" href="/ru/">
+          <span class="who">Вы здесь</span>
+          <h3>PocketCam</h3>
+          <p>Телефон как веб-камера для Windows. Отсканируйте QR в Safari или Chrome — ничего не нужно ставить на телефон.</p>
+        </a>
+        <a class="surface card reveal" href="https://pulse.ma.cyou/ru/">
+          <span class="who">Также от Тимофея</span>
+          <h3>Mapulse</h3>
+          <p>Компактный монитор железа для Windows и Linux. Температуры, вентиляторы, нагрузка и ИБП в плитках — и ноль нагрузки в трее.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <div>
+        <a class="foot-brand" href="https://ma.cyou/ru/">ma<span class="tld">.cyou</span></a>
+        <p>Сделал Тимофей (Mapagmataas). Mapulse и PocketCam — два десктопных инструмента на ma.cyou.</p>
+        <div class="links"><a href="https://github.com/Mapagmataas1331/PocketCam">GitHub</a><a href="https://github.com/Mapagmataas1331/PocketCam/releases">Релизы</a><a href="https://projects.ma.cyou/ru/">Все проекты</a><a href="https://pulse.ma.cyou/ru/">Mapulse</a><a href="https://me.ma.cyou/ru/">Резюме</a><a href="https://ma.cyou/ru/">ma.cyou</a><a href="/" hreflang="en" lang="en">English</a></div>
+      </div>
+      <nav class="social" aria-label="Контакты">
+        <a href="https://github.com/mapagmataas1331/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://t.me/mapagmataas" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="mailto:me@ma.cyou">Email</a>
+        <a href="https://youtube.com/@mapagmataas/" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </nav>
+      <p class="legal">Бесплатно для скачивания и использования из официальных GitHub Releases. Исходный код открыт для чтения на GitHub, но лицензия не является open-source — см. <a href="https://github.com/Mapagmataas1331/PocketCam/blob/main/LICENSE">LICENSE</a>. jsQR и пример Windows Virtual Camera сохраняют свои лицензии (<a href="https://github.com/Mapagmataas1331/PocketCam/blob/main/THIRD_PARTY.md">THIRD_PARTY.md</a>).</p>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
